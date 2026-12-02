@@ -1,0 +1,240 @@
+diff --git a/dist/chunks/mermaid.core/chunk-AXFCVDMN.mjs b/dist/chunks/mermaid.core/chunk-AXFCVDMN.mjs
+index f227d8d7fef820a6aaf1bb14dacdbc204faee180..6047b65a5b55b8b667bf85e59ceb88c52f6ea7bf 100644
+--- a/dist/chunks/mermaid.core/chunk-AXFCVDMN.mjs
++++ b/dist/chunks/mermaid.core/chunk-AXFCVDMN.mjs
+@@ -41,6 +41,7 @@ import {
+   __name
+ } from "./chunk-Y2CYZVJY.mjs";
+ 
++function __vmarkFoSize(e,t,n){if(!e)return;e.localName!==`foreignObject`&&(e=e.parentNode);if(!e||e.localName!==`foreignObject`)return;e.setAttribute(`width`,String(t)),e.setAttribute(`height`,String(n));let r=e.parentNode;if(r){let i=e.nextSibling;r.removeChild(e),r.insertBefore(e,i)}}
+ // src/rendering-util/rendering-elements/shapes/util.ts
+ import { select as select2 } from "d3";
+ 
+@@ -219,6 +220,7 @@ var labelHelper = /* @__PURE__ */ __name(async (parent, node, _classes, { ignore
+     bbox = withMinWidth(bbox, minLabelWidth);
+     dv.attr("width", bbox.width);
+     dv.attr("height", bbox.height);
++  __vmarkFoSize(div,bbox.width,bbox.height);
+   } else {
+     bbox = await fastdom_default.measure(
+       () => false ? profiler.tickSync("getBBox", () => text2.getBBox()) : text2.getBBox()
+@@ -255,6 +257,7 @@ var insertLabel = /* @__PURE__ */ __name(async (parent, label, options) => {
+     );
+     dv.attr("width", bbox.width);
+     dv.attr("height", bbox.height);
++  __vmarkFoSize(div,bbox.width,bbox.height);
+   } else {
+     bbox = await fastdom_default.measure(
+       () => false ? profiler.tickSync("getBBox", () => text2.getBBox()) : text2.getBBox()
+@@ -4114,6 +4117,7 @@ async function rectWithTitle(parent, node) {
+     bbox = div2.getBoundingClientRect();
+     dv2.attr("width", bbox.width);
+     dv2.attr("height", bbox.height);
++  __vmarkFoSize(div2,bbox.width,bbox.height);
+   }
+   log.info("Text 2", description);
+   const textRows = description || [];
+@@ -4130,6 +4134,7 @@ async function rectWithTitle(parent, node) {
+   bbox = div.getBoundingClientRect();
+   dv.attr("width", bbox.width);
+   dv.attr("height", bbox.height);
++  __vmarkFoSize(div,bbox.width,bbox.height);
+   const halfPadding = (node.padding || 0) / 2;
+   select3(descr).attr(
+     "transform",
+@@ -5465,6 +5470,7 @@ async function addText(shapeSvg, labelText, config, translateX = 0, translateY =
+     bbox = div.getBoundingClientRect();
+     dv.attr("width", bbox.width);
+     dv.attr("height", bbox.height);
++  __vmarkFoSize(div,bbox.width,bbox.height);
+   }
+   return bbox;
+ }
+@@ -5607,6 +5613,7 @@ async function addText2(parentGroup, node, yOffset, styles = []) {
+     bbox = div.getBoundingClientRect();
+     dv.attr("width", bbox.width);
+     dv.attr("height", bbox.height);
++  __vmarkFoSize(div,bbox.width,bbox.height);
+   }
+   textEl.attr("transform", "translate(0," + (-bbox.height / (2 * numberOfLines) + yOffset) + ")");
+   return bbox.height;
+@@ -5963,6 +5970,7 @@ async function addText3(parentGroup, inputText, yOffset, style = "", alignment =
+     bbox = div.getBoundingClientRect();
+     dv.attr("width", bbox.width);
+     dv.attr("height", bbox.height);
++  __vmarkFoSize(div,bbox.width,bbox.height);
+   }
+   textEl.attr("transform", `translate(${-bbox.width / 2},${-bbox.height / 2 + yOffset})`);
+   return bbox.height;
+diff --git a/dist/chunks/mermaid.core/chunk-BG4553SI.mjs b/dist/chunks/mermaid.core/chunk-BG4553SI.mjs
+index 47bdeafbef5c27a7ddc02b4a5eb8dad1cbbe36e2..f1c3c683950d544000c6819a87e0d14934329c78 100644
+--- a/dist/chunks/mermaid.core/chunk-BG4553SI.mjs
++++ b/dist/chunks/mermaid.core/chunk-BG4553SI.mjs
+@@ -7,6 +7,7 @@ import {
+   __name
+ } from "./chunk-Y2CYZVJY.mjs";
+ 
++const __vmarkRefreshSvgBBox=e=>{const t=e&&e.node?e.node():e,p=t&&t.parentNode;if(!p)return;const n=t.nextSibling;p.removeChild(t);p.insertBefore(t,n)};
+ // src/diagram-api/regexes.ts
+ var directiveRegex = /%{2}{\s*(?:(\w+)\s*:|(\w+))\s*(?:(\w+)|((?:(?!}%{2}).|\r?\n)*))?\s*(?:}%{2})?/gi;
+ var whitespace = /\s/;
+@@ -5536,6 +5537,7 @@ var configureSvgSize = /* @__PURE__ */ __name(function(svgElem, height, width, u
+   d3Attrs(svgElem, attrs);
+ }, "configureSvgSize");
+ var setupGraphViewbox = /* @__PURE__ */ __name(function(graph, svgElem, padding, useMaxWidth) {
++  __vmarkRefreshSvgBBox(svgElem);
+   const svgBounds = svgElem.node().getBBox();
+   const sWidth = svgBounds.width;
+   const sHeight = svgBounds.height;
+diff --git a/dist/chunks/mermaid.core/chunk-DQASFODM.mjs b/dist/chunks/mermaid.core/chunk-DQASFODM.mjs
+index 2131ba0867c47581c2df6f54ee467a7f66de406f..f17e4d670797a4356a416718cbb60b9b6da708d6 100644
+--- a/dist/chunks/mermaid.core/chunk-DQASFODM.mjs
++++ b/dist/chunks/mermaid.core/chunk-DQASFODM.mjs
+@@ -28,6 +28,7 @@ import {
+   __name
+ } from "./chunk-Y2CYZVJY.mjs";
+ 
++function __vmarkFoSize(e,t,n){if(!e)return;e.localName!==`foreignObject`&&(e=e.parentNode);if(!e||e.localName!==`foreignObject`)return;e.setAttribute(`width`,String(t)),e.setAttribute(`height`,String(n));let r=e.parentNode;if(r){let i=e.nextSibling;r.removeChild(e),r.insertBefore(e,i)}}
+ // src/rendering-util/labelTransform.ts
+ var computeLabelTransform = /* @__PURE__ */ __name((bbox, useHtmlLabels) => {
+   if (useHtmlLabels) {
+@@ -716,6 +717,7 @@ var insertEdgeLabel = /* @__PURE__ */ __name(async (elem, edge) => {
+     transformBbox = bbox;
+     dv.attr("width", bbox.width);
+     dv.attr("height", bbox.height);
++  __vmarkFoSize(div,bbox.width,bbox.height);
+   } else {
+     const textEl = select2(labelElement).select("text").node();
+     await fastdom_default.measure(() => {
+@@ -750,6 +752,7 @@ var insertEdgeLabel = /* @__PURE__ */ __name(async (elem, edge) => {
+       slBox = div.getBoundingClientRect();
+       dv.attr("width", slBox.width);
+       dv.attr("height", slBox.height);
++  __vmarkFoSize(div,slBox.width,slBox.height);
+     }
+     inner.attr("transform", computeLabelTransform(slBox, useHtmlLabels));
+     if (!terminalLabels.get(edge.id)) {
+@@ -777,6 +780,7 @@ var insertEdgeLabel = /* @__PURE__ */ __name(async (elem, edge) => {
+       slBox = div.getBoundingClientRect();
+       dv.attr("width", slBox.width);
+       dv.attr("height", slBox.height);
++  __vmarkFoSize(div,slBox.width,slBox.height);
+     }
+     inner.attr("transform", computeLabelTransform(slBox, useHtmlLabels));
+     if (!terminalLabels.get(edge.id)) {
+@@ -804,6 +808,7 @@ var insertEdgeLabel = /* @__PURE__ */ __name(async (elem, edge) => {
+       slBox = div.getBoundingClientRect();
+       dv.attr("width", slBox.width);
+       dv.attr("height", slBox.height);
++  __vmarkFoSize(div,slBox.width,slBox.height);
+     }
+     inner.attr("transform", computeLabelTransform(slBox, useHtmlLabels));
+     if (!terminalLabels.get(edge.id)) {
+@@ -831,6 +836,7 @@ var insertEdgeLabel = /* @__PURE__ */ __name(async (elem, edge) => {
+       slBox = div.getBoundingClientRect();
+       dv.attr("width", slBox.width);
+       dv.attr("height", slBox.height);
++  __vmarkFoSize(div,slBox.width,slBox.height);
+     }
+     inner.attr("transform", computeLabelTransform(slBox, useHtmlLabels));
+     if (!terminalLabels.get(edge.id)) {
+diff --git a/dist/chunks/mermaid.core/chunk-M57EVK23.mjs b/dist/chunks/mermaid.core/chunk-M57EVK23.mjs
+index cb2d73c5b8bed370920c439488d9131fa0645f28..abf8eaab5edfca039d6339f9741a8aa92db7f571 100644
+--- a/dist/chunks/mermaid.core/chunk-M57EVK23.mjs
++++ b/dist/chunks/mermaid.core/chunk-M57EVK23.mjs
+@@ -29,6 +29,7 @@ import {
+   __name
+ } from "./chunk-Y2CYZVJY.mjs";
+ 
++function __vmarkFoSize(e,t,n){if(!e)return;e.localName!==`foreignObject`&&(e=e.parentNode);if(!e||e.localName!==`foreignObject`)return;e.setAttribute(`width`,String(t)),e.setAttribute(`height`,String(n));let r=e.parentNode;if(r){let i=e.nextSibling;r.removeChild(e),r.insertBefore(e,i)}}
+ // src/rendering-util/rendering-elements/clusters.js
+ import { select as select2 } from "d3";
+ import rough2 from "roughjs";
+@@ -65,6 +66,7 @@ var swimlane = /* @__PURE__ */ __name(async (parent, node, { variant = "swimlane
+     bbox = div.getBoundingClientRect();
+     dv.attr("width", bbox.width);
+     dv.attr("height", bbox.height);
++  __vmarkFoSize(div,bbox.width,bbox.height);
+   }
+   const padding = node.padding ?? 0;
+   const width = node.width <= bbox.width + padding ? bbox.width + padding : node.width;
+@@ -202,6 +204,7 @@ var rect = /* @__PURE__ */ __name(async (parent, node) => {
+     bbox = div.getBoundingClientRect();
+     dv.attr("width", bbox.width);
+     dv.attr("height", bbox.height);
++  __vmarkFoSize(div,bbox.width,bbox.height);
+   }
+   const width = node.width <= bbox.width + node.padding ? bbox.width + node.padding : node.width;
+   if (node.width <= bbox.width + node.padding) {
+@@ -294,6 +297,7 @@ var roundedWithTitle = /* @__PURE__ */ __name(async (parent, node) => {
+     bbox = div.getBoundingClientRect();
+     dv.attr("width", bbox.width);
+     dv.attr("height", bbox.height);
++  __vmarkFoSize(div,bbox.width,bbox.height);
+   }
+   const padding = 0 * node.padding;
+   const halfPadding = padding / 2;
+@@ -373,6 +377,7 @@ var kanbanSection = /* @__PURE__ */ __name(async (parent, node) => {
+     bbox = div.getBoundingClientRect();
+     dv.attr("width", bbox.width);
+     dv.attr("height", bbox.height);
++  __vmarkFoSize(div,bbox.width,bbox.height);
+   }
+   const width = node.width <= bbox.width + node.padding ? bbox.width + node.padding : node.width;
+   if (node.width <= bbox.width + node.padding) {
+@@ -515,6 +520,7 @@ var createContainerGroup = /* @__PURE__ */ __name(async (parent, node, opts) =>
+       bbox = div.getBoundingClientRect();
+       dv.attr("width", bbox.width);
+       dv.attr("height", bbox.height);
++  __vmarkFoSize(div,bbox.width,bbox.height);
+     }
+   }
+   const width = node.width <= bbox.width + node.padding ? bbox.width + node.padding : node.width;
+@@ -630,6 +636,7 @@ var usecaseSystemBoundary = /* @__PURE__ */ __name(async (parent, node) => {
+     bbox = div.getBoundingClientRect();
+     dv.attr("width", bbox.width);
+     dv.attr("height", bbox.height);
++  __vmarkFoSize(div,bbox.width,bbox.height);
+   }
+   const geometry = getUsecaseSystemBoundaryGeometry(node, bbox);
+   const { width, height, x, y, bodyY, bodyHeight, tabHeight, tabWidth } = geometry;
+diff --git a/dist/chunks/mermaid.core/chunk-TU62E6Q5.mjs b/dist/chunks/mermaid.core/chunk-TU62E6Q5.mjs
+index f73e137afe1c2de4d627efeaea1404816a41390b..3b57355f501f2a913f38096c1e5c3b1583855089 100644
+--- a/dist/chunks/mermaid.core/chunk-TU62E6Q5.mjs
++++ b/dist/chunks/mermaid.core/chunk-TU62E6Q5.mjs
+@@ -8,6 +8,7 @@ import {
+   __name
+ } from "./chunk-Y2CYZVJY.mjs";
+ 
++const __vmarkRefreshSvgBBox=e=>{const t=e&&e.node?e.node():e,p=t&&t.parentNode;if(!p)return;const n=t.nextSibling;p.removeChild(t);p.insertBefore(t,n)};
+ // src/rendering-util/setupViewPortForSVG.ts
+ var setupViewPortForSVG = /* @__PURE__ */ __name((svg, padding, cssDiagram, useMaxWidth) => {
+   svg.attr("class", cssDiagram);
+@@ -18,6 +19,7 @@ var setupViewPortForSVG = /* @__PURE__ */ __name((svg, padding, cssDiagram, useM
+   log.debug(`viewBox configured: ${viewBox} with padding: ${padding}`);
+ }, "setupViewPortForSVG");
+ var calculateDimensionsWithPadding = /* @__PURE__ */ __name((svg, padding) => {
++  __vmarkRefreshSvgBBox(svg);
+   const bounds = svg.node()?.getBBox() || { width: 0, height: 0, x: 0, y: 0 };
+   return {
+     width: bounds.width + padding * 2,
+diff --git a/dist/chunks/mermaid.core/sequenceDiagram-5NDRBG5M.mjs b/dist/chunks/mermaid.core/sequenceDiagram-5NDRBG5M.mjs
+index 4ffbec06ce99cc68d1c038fe71d12d14fa343fdb..4cef94810332f422a58e5af1f391629391b17497 100644
+--- a/dist/chunks/mermaid.core/sequenceDiagram-5NDRBG5M.mjs
++++ b/dist/chunks/mermaid.core/sequenceDiagram-5NDRBG5M.mjs
+@@ -45,6 +45,7 @@ import {
+   __name
+ } from "./chunk-Y2CYZVJY.mjs";
+ 
++function __vmarkFoSize(e,t,n){if(!e)return;e.localName!==`foreignObject`&&(e=e.parentNode);if(!e||e.localName!==`foreignObject`)return;e.setAttribute(`width`,String(t)),e.setAttribute(`height`,String(n));let r=e.parentNode;if(r){let i=e.nextSibling;r.removeChild(e),r.insertBefore(e,i)}}
+ // src/diagrams/sequence/parser/sequenceDiagram.jison
+ var parser = (function() {
+   var o = /* @__PURE__ */ __name(function(k, v, o2, l) {
+@@ -2030,6 +2031,7 @@ var drawKatex = /* @__PURE__ */ __name(async function(elem, textData, msgModel =
+   const divElem = textElem.append("xhtml:div").attr("style", "width: fit-content;").attr("xmlns", "http://www.w3.org/1999/xhtml").html(linesSanitized);
+   const dim = divElem.node().getBoundingClientRect();
+   textElem.attr("height", Math.round(dim.height)).attr("width", Math.round(dim.width));
++  __vmarkFoSize(textElem.node(),Math.round(dim.width),Math.round(dim.height));
+   if (textData.class === "noteText") {
+     const rectElem = elem.node().firstChild;
+     rectElem.setAttribute("height", dim.height + 2 * textData.textMargin);
